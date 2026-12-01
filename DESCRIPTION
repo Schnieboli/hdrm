@@ -40,6 +40,6 @@ Depends: R (>= 3.5.0)
 LazyData: true
 Imports: Rcpp, stats, withr
 LinkingTo: Rcpp, RcppArmadillo
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: yes
 VignetteBuilder: knitr
