@@ -41,7 +41,7 @@ covariance matrices or, under the corresponding additional assumption, with a
 common covariance matrix. The package also provides subsampling and compact
 representations of hypothesis matrices to reduce computation time.
 
-This vignette briefly summarizes the statistical background and then illustrates the main workflow with the data sets included in `hdrm`. Readers primarily interested in applying the package may skip the statistical background and proceed directly to the section **Data input and hypothesis specification**.
+This vignette briefly summarizes the statistical background and then illustrates the main workflow with the data sets included in `hdrm`. **Readers primarily interested in applying the package may skip the statistical background and proceed directly to the section [Data input and hypothesis specification](#application)**.
 
 ## Statistical background
 
@@ -231,7 +231,7 @@ the expressions simplify and information can be pooled across groups. This is
 why `hdrm_grouped()` contains separate procedures for the two covariance
 settings.
 
-## Data input and hypothesis specification
+## Data input and hypothesis specification {#application}
 
 Both main functions can be used with either **wide-format** or **long-format** data. Wide-format data are supplied as an $N\times d$ matrix, with one subject per row and one repeated-measurement dimension per column. Long-format data are supplied as a data frame.
 
