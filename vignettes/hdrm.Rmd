@@ -41,8 +41,7 @@ covariance matrices or, under the corresponding additional assumption, with a
 common covariance matrix. The package also provides subsampling and compact
 representations of hypothesis matrices to reduce computation time.
 
-This vignette gives the statistical background needed to use the package and
-then illustrates the main workflow with the data sets included in `hdrm`.
+This vignette briefly summarizes the statistical background and then illustrates the main workflow with the data sets included in `hdrm`. Readers primarily interested in applying the package may skip the statistical background and proceed directly to the section **Data input and hypothesis specification**.
 
 ## Statistical background
 
@@ -160,8 +159,23 @@ and
 2\operatorname{tr}\left((\boldsymbol T\boldsymbol\Sigma_N)^2\right).
 \]
 
-These quantities are used to construct the standardized statistic $W$. The
-Pearson approximation additionally requires the third-order trace
+These quantities define the standardized statistic
+
+\[
+W
+=
+\frac{
+Q_N-\operatorname{tr}(\boldsymbol T\boldsymbol\Sigma_N)
+}{
+\sqrt{
+2\operatorname{tr}\left((\boldsymbol T\boldsymbol\Sigma_N)^2\right)
+}
+}.
+\]
+
+In the implemented procedures, the unknown trace quantities are replaced by
+the corresponding setting-specific estimators. The Pearson approximation
+additionally requires the third-order trace
 
 \[
 \operatorname{tr}\left((\boldsymbol T\boldsymbol\Sigma_N)^3\right).
@@ -219,9 +233,7 @@ settings.
 
 ## Data input and hypothesis specification
 
-Both main functions accept either an $N\times d$ matrix or a data frame in
-long format. With matrix input, subjects are stored in rows and
-repeated-measurement dimensions in columns.
+Both main functions can be used with either **wide-format** or **long-format** data. Wide-format data are supplied as an $N\times d$ matrix, with one subject per row and one repeated-measurement dimension per column. Long-format data are supplied as a data frame.
 
 Long-format input requires the columns `value`, `subject`, and `dimension`,
 with one measurement per row. For `hdrm_grouped()`, the group allocation is
